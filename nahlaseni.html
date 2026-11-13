@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makra – nahlášení obsahu</title>
+<meta name="description" content="Nahlášení nezákonného nebo nevhodného obsahu v aplikaci Makra a kontaktní místo podle nařízení o digitálních službách.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="index.html">Podpora</a><a href="zasady.html">Zásady ochrany soukromí</a><a href="podminky.html">Podmínky použití</a><a href="nahlaseni.html">Nahlášení obsahu</a></nav>
+<h1>Nahlášení obsahu</h1>
+<p class="lead">Aplikace Makra (iPhone a iPad)</p>
+
+<p>V appce Makra si lidé ve funkci Parta volí přezdívku a název party. Jiný obsah od uživatelů se v appce nezveřejňuje. Když je některá přezdívka nebo název party nezákonný nebo porušuje naše <a href="podminky.html">podmínky</a>, nahlas nám to tady, e-mailem nebo přímo v appce (v partě tři tečky u člena → Nahlásit přezdívku, nebo dole Nahlásit partu).</p>
+
+<h2>Formulář</h2>
+<form id="f" class="card">
+  <label for="what">Co nahlašuješ <span class="muted">(název party, přezdívka, případně kód pozvánky)</span></label>
+  <input id="what" name="what" required maxlength="200" autocomplete="off">
+  <label for="why">Proč je to podle tebe nezákonné nebo proti pravidlům</label>
+  <textarea id="why" name="why" required maxlength="2000" rows="5"></textarea>
+  <label for="name">Tvoje jméno</label>
+  <input id="name" name="name" required maxlength="100" autocomplete="name">
+  <label for="mail">Tvůj e-mail <span class="muted">(pošleme na něj potvrzení a výsledek)</span></label>
+  <input id="mail" name="mail" type="email" required maxlength="200" autocomplete="email">
+  <label class="check"><input id="ok" type="checkbox" required> Potvrzuji, že jsem v dobré víře přesvědčen(a), že údaje v nahlášení jsou přesné a úplné.</label>
+  <button type="submit">Připravit e-mail s nahlášením</button>
+  <p class="muted small">Formulář nic neukládá ani neodesílá na server. Po klepnutí se otevře tvoje e-mailová aplikace s vyplněnou zprávou na <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>; odešleš ji sám(a). Jméno a e-mail použijeme jen k vyřízení nahlášení.</p>
+</form>
+
+<h2>Co se stane potom</h2>
+<div class="card"><p>1. Přijetí nahlášení ti bez zbytečného odkladu potvrdíme e-mailem.<br>
+2. Nahlášení posoudí člověk, ne automat. Obvykle do 24 hodin.<br>
+3. Napíšeme ti, jak jsme rozhodli a proč. Nevhodnou přezdívku nebo partu odstraníme a autorovi můžeme omezit nebo smazat účet; i jemu sdělíme důvod.<br>
+4. Když s rozhodnutím nesouhlasíš (ať jsi nahlašoval(a), nebo se rozhodnutí týká tebe), odpověz na náš e-mail a posoudíme to znovu. Tím není dotčeno právo obrátit se na soud nebo na Český telekomunikační úřad, který je v Česku koordinátorem digitálních služeb.</p></div>
+
+<h2>Kontaktní místo</h2>
+<div class="card">
+  <h3>✉️ <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a></h3>
+  <p>Jednotné kontaktní místo podle čl. 11 a 12 nařízení (EU) 2022/2065 o digitálních službách: pro uživatele i pro orgány členských států, Komisi a Sbor pro digitální služby. Komunikovat s námi můžeš česky nebo anglicky. Provozovatel: David Kutil, fyzická osoba.</p>
+</div>
+
+<h2>Jak moderujeme</h2>
+<div class="card"><p>Přezdívky a názvy part prochází při zadání automatickým filtrem sprostých slov. Nic dalšího automaticky nevyhodnocujeme a žádný obsah nedoporučujeme ani neřadíme podle profilu. Pravidla jsou v <a href="podminky.html">podmínkách použití</a>, bod 4.</p></div>
+
+<footer>Makra · provozovatel: David Kutil · <a href="index.html">Podpora</a> · <a href="zasady.html">Zásady ochrany soukromí</a> · <a href="podminky.html">Podmínky použití</a></footer>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var body = 'Co nahlašuji: ' + v('what') + '\n\nProč je to nezákonné nebo proti pravidlům:\n' + v('why') +
+    '\n\nJméno: ' + v('name') + '\nE-mail: ' + v('mail') +
+    '\n\nPotvrzuji, že jsem v dobré víře přesvědčen(a), že údaje v nahlášení jsou přesné a úplné.';
+  location.href = 'mailto:appbymakra@gmail.com?subject=' + encodeURIComponent('Nahlášení obsahu (DSA)') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

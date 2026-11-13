@@ -15,3 +15,10 @@ a { color:var(--accent); font-weight:600; }
 nav { display:flex; gap:16px; flex-wrap:wrap; margin:0 0 24px; font-size:14px; }
 .warn { border-color:#ffcf4a55; }
 footer { margin-top:48px; font-size:13px; color:var(--muted); }
+form label { display:block; margin:14px 0 4px; font-weight:600; font-size:14px; }
+form label:first-child { margin-top:0; }
+form input:not([type=checkbox]), form textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; }
+form .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+form .check input { margin-top:5px; }
+form button { margin-top:16px; width:100%; padding:12px; border:0; border-radius:12px; background:linear-gradient(90deg,#ff7a45,#ff3d77); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+.small { font-size:13px; margin-top:12px !important; }
