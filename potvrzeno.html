@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Makra – potvrzení e-mailu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .big { font-size:56px; line-height:1; margin:8px 0 16px; }
+  .btn { display:block; text-align:center; margin:12px 0; padding:14px; border-radius:14px; text-decoration:none;
+         background:linear-gradient(90deg,#ff7a45,#ff3d77); color:#fff; font-weight:700; }
+  .btn.second { background:var(--card); border:1px solid var(--line); color:var(--ink); }
+  #err { display:none; }
+</style>
+</head>
+<body>
+<main>
+<!-- Sem přesměruje odkaz z potvrzovacího e-mailu (3. 12. 2026). Funguje v každé e-mailové appce (i v prohlížeči Seznam Emailu),
+     na rozdíl od přímého odkazu makra://. Žádné údaje se tu nečtou ani neukládají. -->
+<div id="ok">
+  <div class="big">✅</div>
+  <h1>E-mail je <span>potvrzený</span></h1>
+  <p class="lead">Díky! Účet v Makra je připravený.</p>
+  <div class="card">
+    <h3>Co teď?</h3>
+    <p>Vrať se do appky Makra a přihlas se svým e-mailem a heslem.</p>
+  </div>
+  <a class="btn" href="makra://">Otevřít Makra</a>
+  <a class="btn second" href="https://apps.apple.com/cz/app/id6837973408">Makra v App Storu</a>
+  <p class="muted small">Když tlačítko „Otevřít Makra“ nefunguje (třeba v prohlížeči uvnitř e-mailové appky), otevři Makra normálně z plochy.</p>
+</div>
+<div id="err">
+  <div class="big">⚠️</div>
+  <h1>Odkaz už <span>neplatí</span></h1>
+  <p class="lead">Odkaz vypršel nebo už byl jednou použitý.</p>
+  <div class="card">
+    <h3>Co teď?</h3>
+    <p>Zkus se v appce Makra přihlásit. Pokud to nepůjde, ťukni na „Nepřišel e-mail? Poslat potvrzení znovu“ a otevři nový odkaz.</p>
+  </div>
+  <a class="btn" href="makra://">Otevřít Makra</a>
+</div>
+<footer>Potřebuješ pomoc? Napiš na <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="index.html">Podpora</a></footer>
+</main>
+<script>
+  // Supabase při chybě přidá do adresy #error=… nebo ?error=… (např. otp_expired).
+  if (/(^|[#?&])error(_code)?=/.test(location.hash + location.search)) {
+    document.getElementById('ok').style.display = 'none';
+    document.getElementById('err').style.display = 'block';
+  }
+</script>
+</body>
+</html>
