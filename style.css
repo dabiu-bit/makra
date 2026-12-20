@@ -85,6 +85,8 @@ h2 { font-size:22px; line-height:1.25; margin:40px 0 12px; letter-spacing:-.4px;
 .contact { display:flex; align-items:center; gap:24px; padding:26px; }
 .contact h3 { font-size:20px; }
 .contact .btn { flex:none; }
+.rate { border-color:color-mix(in srgb, #ffb547 40%, var(--line)); }
+.stars { color:#ffd27a; letter-spacing:1px; font-size:14px; }
 h3.faq { font-size:20px; margin:36px 0 12px; }
 details { background:var(--card); border:1px solid var(--line); border-radius:16px; margin:10px 0; }
 summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px; font-weight:700; cursor:pointer; list-style:none; }
