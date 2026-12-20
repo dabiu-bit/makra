@@ -43,6 +43,21 @@
 <footer>Potřebuješ pomoc? Napiš na <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="index.html">Podpora</a></footer>
 </main>
 <script>
+  // Anglická appka (od 1.2): kdo nemá prohlížeč v češtině ani slovenštině, uvidí stránku anglicky.
+  if (!(navigator.languages || [navigator.language]).some(function (l) { return /^(cs|sk)/i.test(l); })) {
+    document.documentElement.lang = 'en';
+    document.title = 'Makra – email confirmation';
+    document.getElementById('ok').innerHTML = '<div class="big">✅</div><h1>Email <span>confirmed</span></h1>' +
+      '<p class="lead">Thanks! Your Makra account is ready.</p>' +
+      '<div class="card"><h3>What now?</h3><p>Go back to the Makra app and sign in with your email and password.</p></div>' +
+      '<a class="btn" href="makra://">Open Makra</a><a class="btn second" href="https://apps.apple.com/app/id6837973408">Makra on the App Store</a>' +
+      '<p class="muted small">If the “Open Makra” button doesn\'t work (for example inside an email app), open Makra from your Home Screen.</p>';
+    document.getElementById('err').innerHTML = '<div class="big">⚠️</div><h1>This link is no longer <span>valid</span></h1>' +
+      '<p class="lead">It has expired or was already used.</p>' +
+      '<div class="card"><h3>What now?</h3><p>Try signing in to the Makra app. If that doesn\'t work, tap “No email? Send the confirmation again” and open the new link.</p></div>' +
+      '<a class="btn" href="makra://">Open Makra</a>';
+    document.querySelector('footer').innerHTML = 'Need help? Write to <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="en/index.html">Support</a>';
+  }
   // Supabase při chybě přidá do adresy #error=… nebo ?error=… (např. otp_expired).
   if (/(^|[#?&])error(_code)?=/.test(location.hash + location.search)) {
     document.getElementById('ok').style.display = 'none';
