@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Makra – report content</title>
 <meta name="description" content="Report illegal or inappropriate content in the Makra app, and the contact point under the Digital Services Act.">
-<link rel="stylesheet" href="../style.css">
+<meta property="og:description" content="Report illegal or inappropriate content in the Makra app, and the contact point under the Digital Services Act.">
+<meta property="og:title" content="Makra – report content">
+<meta property="og:image" content="https://dabiu-bit.github.io/makra/img/ikona.png">
+<link rel="icon" href="../img/ikona.png">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
+<header class="site"><div class="bar">
+<a class="logo" href="index.html"><img src="../img/ikona.png" alt="" width="36" height="36"><b>Makra</b></a>
+<nav><a href="index.html#support">Support</a><a href="zasady.html">Privacy</a><a href="podminky.html">Terms</a><a href="nahlaseni.html" aria-current="page">Report</a><a class="lang" href="../nahlaseni.html" lang="cs" hreflang="cs">Česky</a></nav>
+</div></header>
 <main>
-<nav><a href="index.html">Support</a><a href="zasady.html">Privacy Policy</a><a href="podminky.html">Terms of Use</a><a href="nahlaseni.html">Report content</a></nav>
 <h1>Report content</h1>
-<p class="lead">Makra app (iPhone and iPad) · <a href="../nahlaseni.html">Česky</a></p>
+<p class="lead">Makra app (iPhone and iPad)</p>
 
 <p>In the Party feature of Makra, people choose a nickname and a party name. No other user content is published in the app. If a nickname or party name is illegal or breaks our <a href="podminky.html">terms</a>, report it here, by email or in the app (in the party: three dots next to a member → Report nickname, or Report party at the bottom).</p>
 
@@ -31,21 +39,21 @@
 </form>
 
 <h2>What happens next</h2>
-<div class="card"><p>1. We confirm by email without undue delay that we received your report.<br>
-2. A human reviews it, not a machine. Usually within 24 hours.<br>
-3. We tell you what we decided and why. We remove an inappropriate nickname or party and may restrict or delete its author's account; we tell them the reason too.<br>
-4. If you disagree with the decision (whether you reported it or it concerns you), reply to our email and we'll review it again. This does not affect the right to go to court or to the Czech Telecommunication Office, the digital services coordinator in the Czech Republic.</p></div>
+<div class="card"><ol class="steps"><li>We confirm by email without undue delay that we received your report.</li>
+<li>A human reviews it, not a machine. Usually within 24 hours.</li>
+<li>We tell you what we decided and why. We remove an inappropriate nickname or party and may restrict or delete its author's account; we tell them the reason too.</li>
+<li>If you disagree with the decision (whether you reported it or it concerns you), reply to our email and we'll review it again. This does not affect the right to go to court or to the Czech Telecommunication Office, the digital services coordinator in the Czech Republic.</li>
+</ol></div>
 
 <h2>Contact point</h2>
 <div class="card">
-  <h3>✉️ <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a></h3>
+  <h3><a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a></h3>
   <p>Single point of contact under Articles 11 and 12 of Regulation (EU) 2022/2065 (Digital Services Act), for users as well as for Member State authorities, the Commission and the European Board for Digital Services. You can write to us in Czech or English. Operator: David Kutil, an individual based in the Czech Republic.</p>
 </div>
 
 <h2>How we moderate</h2>
 <div class="card"><p>Nicknames and party names go through an automatic filter for vulgar words when entered. Nothing else is evaluated automatically, and we don't recommend or rank content by profile. The rules are in the <a href="podminky.html">Terms of Use</a>, section 4.</p></div>
 
-<footer>Makra · operated by: David Kutil · <a href="index.html">Support</a> · <a href="zasady.html">Privacy Policy</a> · <a href="podminky.html">Terms of Use</a></footer>
 </main>
 <script>
 document.getElementById('f').addEventListener('submit', function (e) {
@@ -57,5 +65,10 @@ document.getElementById('f').addEventListener('submit', function (e) {
   location.href = 'mailto:appbymakra@gmail.com?subject=' + encodeURIComponent('Content report (DSA)') + '&body=' + encodeURIComponent(body);
 });
 </script>
+<footer class="site">
+<p class="links"><a href="zasady.html">Privacy Policy</a><a href="podminky.html">Terms of Use</a><a href="nahlaseni.html">Report content and contact point</a><a href="https://www.instagram.com/makra_app/">Instagram @makra_app</a></p>
+<p>Makra · operated by: David Kutil · developed by: Daniel Kutil</p>
+<p>Makra is not a medical device. Values are for guidance.</p>
+</footer>
 </body>
 </html>

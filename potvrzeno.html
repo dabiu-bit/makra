@@ -5,21 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Makra – potvrzení e-mailu</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  .big { font-size:56px; line-height:1; margin:8px 0 16px; }
-  .btn { display:block; text-align:center; margin:12px 0; padding:14px; border-radius:14px; text-decoration:none;
-         background:linear-gradient(90deg,#ff7a45,#ff3d77); color:#fff; font-weight:700; }
-  .btn.second { background:var(--card); border:1px solid var(--line); color:var(--ink); }
-  #err { display:none; }
-</style>
+<link rel="icon" href="img/ikona.png">
+<link rel="stylesheet" href="style.css?v=2">
+<style>#err { display:none; }</style>
 </head>
 <body>
-<main>
+<header class="site"><div class="bar"><a class="logo" href="index.html"><img src="img/ikona.png" alt="" width="36" height="36"><b>Makra</b></a></div></header>
+<main class="center">
 <!-- Sem přesměruje odkaz z potvrzovacího e-mailu (3. 12. 2026). Funguje v každé e-mailové appce (i v prohlížeči Seznam Emailu),
      na rozdíl od přímého odkazu makra://. Žádné údaje se tu nečtou ani neukládají. -->
 <div id="ok">
-  <div class="big">✅</div>
+  <div class="mark"></div>
   <h1>E-mail je <span>potvrzený</span></h1>
   <p class="lead">Díky! Účet v Makra je připravený.</p>
   <div class="card">
@@ -31,7 +27,7 @@
   <p class="muted small">Když tlačítko „Otevřít Makra“ nefunguje (třeba v prohlížeči uvnitř e-mailové appky), otevři Makra normálně z plochy.</p>
 </div>
 <div id="err">
-  <div class="big">⚠️</div>
+  <div class="mark bad"></div>
   <h1>Odkaz už <span>neplatí</span></h1>
   <p class="lead">Odkaz vypršel nebo už byl jednou použitý.</p>
   <div class="card">
@@ -40,22 +36,23 @@
   </div>
   <a class="btn" href="makra://">Otevřít Makra</a>
 </div>
-<footer>Potřebuješ pomoc? Napiš na <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="index.html">Podpora</a></footer>
 </main>
+<footer>Potřebuješ pomoc? Napiš na <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="index.html">Podpora</a></footer>
 <script>
   // Anglická appka (od 1.2): kdo nemá prohlížeč v češtině ani slovenštině, uvidí stránku anglicky.
   if (!(navigator.languages || [navigator.language]).some(function (l) { return /^(cs|sk)/i.test(l); })) {
     document.documentElement.lang = 'en';
     document.title = 'Makra – email confirmation';
-    document.getElementById('ok').innerHTML = '<div class="big">✅</div><h1>Email <span>confirmed</span></h1>' +
+    document.getElementById('ok').innerHTML = '<div class="mark"></div><h1>Email <span>confirmed</span></h1>' +
       '<p class="lead">Thanks! Your Makra account is ready.</p>' +
       '<div class="card"><h3>What now?</h3><p>Go back to the Makra app and sign in with your email and password.</p></div>' +
       '<a class="btn" href="makra://">Open Makra</a><a class="btn second" href="https://apps.apple.com/app/id6837973408">Makra on the App Store</a>' +
       '<p class="muted small">If the “Open Makra” button doesn\'t work (for example inside an email app), open Makra from your Home Screen.</p>';
-    document.getElementById('err').innerHTML = '<div class="big">⚠️</div><h1>This link is no longer <span>valid</span></h1>' +
+    document.getElementById('err').innerHTML = '<div class="mark bad"></div><h1>This link is no longer <span>valid</span></h1>' +
       '<p class="lead">It has expired or was already used.</p>' +
       '<div class="card"><h3>What now?</h3><p>Try signing in to the Makra app. If that doesn\'t work, tap “No email? Send the confirmation again” and open the new link.</p></div>' +
       '<a class="btn" href="makra://">Open Makra</a>';
+    document.querySelector('.logo').href = 'en/index.html';
     document.querySelector('footer').innerHTML = 'Need help? Write to <a href="mailto:appbymakra@gmail.com">appbymakra@gmail.com</a>. · <a href="en/index.html">Support</a>';
   }
   // Supabase při chybě přidá do adresy #error=… nebo ?error=… (např. otp_expired).
